@@ -576,8 +576,8 @@ lots:DH5alpha_lot
     sbol:built canvas:DH5alpha ;
     fac:materialKind inv:BacterialStock ;
     fac:locatedIn ex:stock_storage ;
-    <https://www.lab-compiler.org/ns/inventory#aliquotVolumeUl> "1000"^^xsd:decimal ;
-    <https://www.lab-compiler.org/ns/inventory#aliquotCount> 2 ;
+    <https://lab-lang.org/ns/inventory#aliquotVolumeUl> "1000"^^xsd:decimal ;
+    <https://lab-lang.org/ns/inventory#aliquotCount> 2 ;
     fac:isActive true .
 
 lots:LB_chloramphenicol_agar_lot

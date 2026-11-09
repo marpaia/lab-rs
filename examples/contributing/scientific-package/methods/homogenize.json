@@ -86,7 +86,7 @@
           "materials": [],
           "execution": {
             "kind": "template",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1",
             "body": {
               "vessels": [
                 {

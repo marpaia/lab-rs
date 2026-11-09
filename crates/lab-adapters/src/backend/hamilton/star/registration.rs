@@ -29,7 +29,7 @@ use crate::backend::adapters::{
 };
 
 const STAR_PIPETTING_IMPLEMENTATION: &str =
-    "https://www.lab-compiler.org/ns/adapter-implementation#HamiltonStarPipettingV1";
+    "https://lab-lang.org/ns/adapter-implementation#HamiltonStarPipettingV1";
 
 const STAR_PIPETTING_FEATURES: &[ProgramFeature] = &[
     ProgramFeature::VesselVolumeLimits,

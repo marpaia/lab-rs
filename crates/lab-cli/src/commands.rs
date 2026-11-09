@@ -8,7 +8,6 @@ use lab_project::{
     FacilityArtifactBuild, FacilityDocumentRenderer, ProjectArtifactRequest, ProjectBuildRequest,
     ProjectCompilation, ProjectProgram,
 };
-use lab_python_bindings::PackageModule;
 use serde::Serialize;
 
 use crate::Output;
@@ -290,68 +289,6 @@ mod tests {{
             "Created adapter {crate_name} ({driver}) in {}\n  Conformance: cd {} && cargo test",
             path.display(),
             path.display()
-        ),
-    )
-}
-
-pub(crate) fn python_bindings(
-    path: PathBuf,
-    out_dir: Option<PathBuf>,
-    output: &Output,
-) -> Result<()> {
-    if path == Path::new("std") {
-        let generated = lab_python_bindings::generate_standard_library(
-            &lab_language::standard_library_manifest(),
-        )?;
-        let output_root = out_dir.unwrap_or_else(|| PathBuf::from("bindings/python/lab"));
-        lab_python_bindings::write_generated_files(&output_root, &generated)?;
-        return output.success(
-            "generated",
-            BindingsGenerated {
-                package: "std".to_owned(),
-                language: "python",
-                output: output_root.clone(),
-                files: generated.len(),
-            },
-            format!(
-                "Generated {} Python binding files for std in {}",
-                generated.len(),
-                output_root.display()
-            ),
-        );
-    }
-    let application = ProjectCompilation::load(&path)?;
-    let package = application.project().default_package();
-    let package_name = package.manifest.package.name.clone();
-    let modules = application
-        .compiled()
-        .modules
-        .iter()
-        .map(|module| PackageModule {
-            package: module.package.clone(),
-            interface: module.module.interface.clone(),
-            imports: module.module.imports.clone(),
-        })
-        .collect::<Vec<_>>();
-    let generated = lab_python_bindings::generate_package(&package_name, &modules)?;
-    let output_root = match out_dir {
-        Some(path) if path.is_absolute() => path,
-        Some(path) => package.root.join(path),
-        None => package.root.join("bindings/python"),
-    };
-    lab_python_bindings::write_generated_files(&output_root, &generated)?;
-    output.success(
-        "generated",
-        BindingsGenerated {
-            package: package_name.clone(),
-            language: "python",
-            output: output_root.clone(),
-            files: generated.len(),
-        },
-        format!(
-            "Generated {} Python binding files for {package_name} in {}",
-            generated.len(),
-            output_root.display()
         ),
     )
 }
@@ -691,14 +628,6 @@ struct ContributionCreated {
     name: String,
     root: PathBuf,
     conformance: &'static str,
-}
-
-#[derive(Serialize)]
-struct BindingsGenerated {
-    package: String,
-    language: &'static str,
-    output: PathBuf,
-    files: usize,
 }
 
 #[derive(Serialize)]

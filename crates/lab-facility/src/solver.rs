@@ -2011,7 +2011,7 @@ ex:cycles a sbol:Identified, fac:PropertyValue ; sbol:displayId "cycles" ;
                         .as_ref()
                         .is_some_and(|implementation| {
                             implementation.as_str()
-                                == "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2PipettingV1"
+                                == "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2PipettingV1"
                         })
                 })
         }));

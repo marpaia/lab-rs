@@ -27,10 +27,10 @@ use crate::backend::adapters::{
 };
 
 const FLEX_PIPETTING_IMPLEMENTATION: &str =
-    "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsFlexPipettingV1";
+    "https://lab-lang.org/ns/adapter-implementation#OpentronsFlexPipettingV1";
 
 const FLEX_THERMAL_IMPLEMENTATION: &str =
-    "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsFlexThermalV1";
+    "https://lab-lang.org/ns/adapter-implementation#OpentronsFlexThermalV1";
 
 const FLEX_PIPETTING_FEATURES: &[ProgramFeature] = &[
     ProgramFeature::VesselVolumeLimits,

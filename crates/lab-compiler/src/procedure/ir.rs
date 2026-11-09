@@ -64,7 +64,7 @@ impl Verify for DataType {
 
 /// The versioned, device-neutral program carried by one Procedure task.
 ///
-/// The document remains the same portable serialization used by package and Python APIs. This
+/// The document is the same portable serialization a package catalog carries. This
 /// nominal Pliron attribute verifies only the serialized envelope. Contract semantics belong to
 /// the explicit Procedure compiler composition used at a stage boundary.
 #[pliron_attr(name = "procedure.program", format = "`<` $document `>`")]

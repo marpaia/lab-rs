@@ -82,10 +82,9 @@ pub struct PackageMetadata {
 pub struct BuildMetadata {
     pub entry: Option<PathBuf>,
     /// A command that regenerates this package's sources, run from the package
-    /// root before the CLI compiles. A workspace whose Lab is emitted by
-    /// another frontend, such as the Python SDK, names its exporter here so
-    /// `lab check`, `lab plan`, and `lab build` always compile what the source
-    /// of truth says.
+    /// root before the CLI compiles. A package whose Lab is emitted by a
+    /// generator names that generator here so `lab check`, `lab plan`, and
+    /// `lab build` always compile what the source of truth says.
     pub generate: Option<String>,
 }
 
@@ -698,11 +697,11 @@ adapter-requirement = "non-manual"
 
 [[planning.methods]]
 source-operation = "std.bio.build.realize"
-method = "https://www.lab-compiler.org/ns/method#automated-golden-gate"
+method = "https://lab-lang.org/ns/method#automated-golden-gate"
 
 [[planning.methods]]
 choice = "choice-17"
-method = "https://www.lab-compiler.org/ns/method#controlled-recovery"
+method = "https://lab-lang.org/ns/method#controlled-recovery"
 "#,
         )
         .unwrap();

@@ -18,18 +18,17 @@ members = [
     "crates/lab-package",
     "crates/lab-project",
     "crates/lab-sbol",
-    "crates/lab-python",
-    "crates/lab-python-bindings",
     "crates/lab-runfmt",
     "crates/lab-runtime",
 ]
 
 [workspace.package]
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
 repository = "https://github.com/lab-lang/lab"
+homepage = "https://lab-lang.org"
 
 [workspace.dependencies]
 anyhow = "1"
@@ -39,7 +38,6 @@ quick-xml = "0.41.0"
 # The ODTC speaks plain HTTP with no TLS, so the default rustls stack and
 # gzip support stay out of the build.
 ureq = { version = "3.3.0", default-features = false }
-pyo3 = { version = "0.28.3", features = ["abi3-py311"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 schemars = { version = "1", features = ["derive"] }
@@ -60,9 +58,9 @@ wasm-bindgen = "0.2"
 serde-wasm-bindgen = "0.6"
 
 # Pure-Rust typesetter linked as a library: `lab build` compiles the .typ
-# protocol documents to PDF in-process, with fonts embedded in the binary —
-# no system TeX, no network, no native libraries. Only the CLI links these;
-# the compiler emits .typ sources and stays lean for lab-python.
+# protocol documents to PDF in-process, with fonts embedded in the binary,
+# with no system TeX, no network, and no native libraries. Only the CLI links
+# these; the compiler emits .typ sources and stays lean.
 typst = "0.15"
 typst-layout = "0.15"
 typst-pdf = "0.15"
@@ -78,28 +76,27 @@ pliron = { git = "https://github.com/pliron-org/pliron", rev = "a4390be145f151b1
 # Default features stay off at the workspace level so pure protocol use
 # never links the native HID library; a runner re-enables `hid`.
 byonoy-hid = { version = "0.1.0", default-features = false }
-lab-adapters = { path = "crates/lab-adapters", version = "0.1.2" }
-lab-adapter-api = { path = "crates/lab-adapter-api", version = "0.1.2" }
-lab-facility = { path = "crates/lab-facility", version = "0.1.2" }
-lab-compiler = { path = "crates/lab-compiler", version = "0.1.2" }
-lab-capability = { path = "crates/lab-capability", version = "0.1.2" }
+lab-adapters = { path = "crates/lab-adapters", version = "0.2.0" }
+lab-adapter-api = { path = "crates/lab-adapter-api", version = "0.2.0" }
+lab-facility = { path = "crates/lab-facility", version = "0.2.0" }
+lab-compiler = { path = "crates/lab-compiler", version = "0.2.0" }
+lab-capability = { path = "crates/lab-capability", version = "0.2.0" }
 # Default features stay off at the workspace level so the compiler's pure
 # protocol use never links libusb; the CLI runner re-enables `usb`.
 hamilton-star = { version = "0.1.0", default-features = false }
-lab-ide = { path = "crates/lab-ide", version = "0.1.2" }
+lab-ide = { path = "crates/lab-ide", version = "0.2.0" }
 inheco-sila = "0.1.0"
-lab-ide-wasm = { path = "crates/lab-ide-wasm", version = "0.1.2" }
-lab-inventory = { path = "crates/lab-inventory", version = "0.1.2" }
-lab-instruments = { path = "crates/lab-instruments", version = "0.1.2" }
-lab-language = { path = "crates/lab-language", version = "0.1.2" }
-lab-language-server = { path = "crates/lab-language-server", version = "0.1.2" }
+lab-ide-wasm = { path = "crates/lab-ide-wasm", version = "0.2.0" }
+lab-inventory = { path = "crates/lab-inventory", version = "0.2.0" }
+lab-instruments = { path = "crates/lab-instruments", version = "0.2.0" }
+lab-language = { path = "crates/lab-language", version = "0.2.0" }
+lab-language-server = { path = "crates/lab-language-server", version = "0.2.0" }
 opentrons-protocol = "0.1.0"
-lab-package = { path = "crates/lab-package", version = "0.1.2" }
-lab-project = { path = "crates/lab-project", version = "0.1.2" }
-lab-python-bindings = { path = "crates/lab-python-bindings", version = "0.1.2" }
-lab-runfmt = { path = "crates/lab-runfmt", version = "0.1.2" }
-lab-sbol = { path = "crates/lab-sbol", version = "0.1.2" }
-lab-runtime = { path = "crates/lab-runtime", version = "0.1.2" }
+lab-package = { path = "crates/lab-package", version = "0.2.0" }
+lab-project = { path = "crates/lab-project", version = "0.2.0" }
+lab-runfmt = { path = "crates/lab-runfmt", version = "0.2.0" }
+lab-sbol = { path = "crates/lab-sbol", version = "0.2.0" }
+lab-runtime = { path = "crates/lab-runtime", version = "0.2.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

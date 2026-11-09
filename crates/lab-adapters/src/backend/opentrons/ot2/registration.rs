@@ -29,10 +29,10 @@ use crate::backend::adapters::{
 };
 
 const OT2_PIPETTING_IMPLEMENTATION: &str =
-    "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2PipettingV1";
+    "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2PipettingV1";
 
 const OT2_THERMAL_IMPLEMENTATION: &str =
-    "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2ThermalV1";
+    "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2ThermalV1";
 
 const OPENTRONS_THERMAL_FEATURES: &[ProgramFeature] = &[
     ProgramFeature::ThermalStageRepeat,

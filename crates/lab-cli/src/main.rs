@@ -32,11 +32,6 @@ enum Command {
         #[command(subcommand)]
         command: NewCommand,
     },
-    /// Generate host-language bindings from checked package interfaces.
-    Bindings {
-        #[command(subcommand)]
-        command: BindingsCommand,
-    },
     /// Check one source file or every module in a package.
     Check {
         /// Source file, package directory, or any path inside a package.
@@ -137,19 +132,6 @@ enum NewCommand {
 }
 
 #[derive(Debug, Subcommand)]
-enum BindingsCommand {
-    /// Generate importable `.py` modules and precise `.pyi` stubs.
-    Python {
-        /// Package directory, workspace member, any path inside it, or `std`.
-        #[arg(default_value = ".")]
-        path: PathBuf,
-        /// Output root; defaults to `bindings/python` in the package.
-        #[arg(long)]
-        out_dir: Option<PathBuf>,
-    },
-}
-
-#[derive(Debug, Subcommand)]
 enum AdaptersCommand {
     /// Describe every adapter implementation, or one driver in detail.
     Describe {
@@ -214,11 +196,6 @@ fn run() -> Result<()> {
             NewCommand::MethodPack { path, name } => commands::new_method_pack(path, name, &output),
             NewCommand::Adapter { path, name, driver } => {
                 commands::new_adapter(path, name, driver, &output)
-            }
-        },
-        Command::Bindings { command } => match command {
-            BindingsCommand::Python { path, out_dir } => {
-                commands::python_bindings(path, out_dir, &output)
             }
         },
         Command::Check { path } => commands::check(path, &output),
@@ -299,26 +276,6 @@ mod tests {
             Command::New {
                 command: NewCommand::Adapter { driver: Some(driver), .. }
             } if driver == "acme.cycler"
-        ));
-    }
-
-    #[test]
-    fn parses_python_binding_generation() {
-        let cli = Cli::try_parse_from([
-            "lab",
-            "bindings",
-            "python",
-            "thermal-methods",
-            "--out-dir",
-            "generated",
-        ])
-        .unwrap();
-        assert!(matches!(
-            cli.command,
-            Command::Bindings {
-                command: BindingsCommand::Python { path, out_dir }
-            } if path.as_path() == std::path::Path::new("thermal-methods")
-                && out_dir.as_deref() == Some(std::path::Path::new("generated"))
         ));
     }
 

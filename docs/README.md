@@ -2,7 +2,7 @@
 
 Lab helps scientists describe experiments, check protocols, and produce beautiful documents for people to read and use. Automation is an optional application of that description. This directory records the architecture, design decisions, contribution boundaries, and current implementation.
 
-The compiler has two frontends. Python is where most experiments are written, and its API is documented with the [Python SDK](../crates/lab-python/README.md). Lab is the native language, and it is what this directory describes: the specimens and design documents below are written in Lab because it names these ideas in the fewest words. Both frontends lower to the same checked module, so nothing downstream can tell which one a declaration came from.
+Lab is the language this directory describes, and the specimens and design documents below are written in it. Designs may also arrive as SBOL documents, which `lab-sbol` reads into the same checked declarations. A checked module is the portable boundary, so nothing downstream can tell how a declaration was written.
 
 If you are new to the language, start with the [repository introduction](../README.md), then read the representative programs:
 
@@ -13,7 +13,7 @@ If you are new to the language, start with the [repository introduction](../READ
 
 ## Language guide
 
-For contributions, start with [the extension guide](contributing/extensions.md). Scientists can [author pipetting Methods in Python](contributing/python-procedures.md) using typed liquid operations and checked task references. Native builders and adapters have separate contribution paths; neither requires working directly with the solver or Pliron.
+For contributions, start with [the extension guide](contributing/extensions.md). Scientific packages, Method documents, Rust builders, and adapters have separate contribution paths; none requires working directly with the solver or Pliron.
 
 | Document | What it answers |
 | --- | --- |
@@ -67,7 +67,7 @@ Decision records preserve the reasoning and status behind the language rather th
 | [0033: Typeset protocol documents](language/decisions/0033-typeset-protocol-documents.md) | protocol documents are typeset PDFs emitted beside their sources |
 | [0039: Roles carry ontology terms](language/decisions/0039-roles-carry-ontology-terms.md) | roles may name the ontology terms they stand for, grounding Lab types in shared vocabularies |
 | [0040: Networks are lists of transcription units](language/decisions/0040-networks-are-lists-of-transcription-units.md) | genetic networks remain lists of typed circuits whose shared products carry their wiring |
-| [0041: Typed SBOL authoring separates design from provenance](language/decisions/0041-typed-sbol-authoring-separates-design-from-provenance.md) | typed Python designs preserve biological kinds while explicit declarations state build or buy provenance |
+| [0041: Typed SBOL authoring separates design from provenance](language/decisions/0041-typed-sbol-authoring-separates-design-from-provenance.md) | superseded historical contract for a Python authoring frontend; design and provenance stay distinct in Lab source and SBOL import |
 | [0042: Robotics incubates separately](language/decisions/0042-robotics-incubates-separately.md) | simulation, visualization, embodied robotics, and their compute control plane live in the robotics repository |
 | [0043: Sequences are first-class design values](language/decisions/0043-sequences-are-first-class-design-values.md) | DNA and protein sequences are independent typed values referenced by designs |
 | [0044: Facility graphs replace workcell targets](language/decisions/0044-facility-graphs-replace-workcell-targets.md) | SBOLInventory facilities compose exact capability, Asset, material, plan, and run bindings |
@@ -83,22 +83,22 @@ Decision records preserve the reasoning and status behind the language rather th
 | [0054: Every material carries a quantity](language/decisions/0054-every-material-carries-a-quantity.md) | a divisible material is drawn from as one take and two introductions, needing no exception to affine flow |
 | [0055: Solving and Pliron are compiler internals](language/decisions/0055-solving-and-pliron-are-compiler-internals.md) | retain bounded facility search and verified LAIR without making either a contribution seam |
 | [0056: Provisioning follows downstream demand](language/decisions/0056-provisioning-follows-downstream-demand.md) | infer liquid demand from material consumers and allocate separate inventory aliquots for each provisioning call |
+| [0057: Python authoring lives outside Lab](language/decisions/0057-python-authoring-lives-outside-lab.md) | Lab is the language and toolchain; Python protocol authoring is a separate project that meets Lab only through versioned documents |
 
 ## Implementation and embedding
 
-- [Focused compiler extensions](contributing/extensions.md) shows how scientific packages, Method packs, adapters, and generated Python bindings enter the system without editing central matches.
+- [Focused compiler extensions](contributing/extensions.md) shows how scientific packages, Method packs, and adapters enter the system without editing central matches.
 - [LAIR overview](../crates/lab-compiler/IR.md) introduces the multi-layer intermediate representation used to lower biological intent toward laboratory execution.
 - [LAIR internals](../crates/lab-compiler/README.md) describes the current compiler pipeline and developer commands.
 - [Facility planning internals](../crates/lab-facility/README.md) describe inventory binding, global allocation, and reviewed-plan construction over LAIR contracts.
 - [Adapter implementation internals](../crates/lab-adapters/README.md) describe invocation projection, scheduling, device lowering, and generated artifacts from Allocated LAIR.
 - [Language frontend](../crates/lab-language/README.md) describes the source-preserving and checked frontend boundaries.
-- [Portable method definitions](language/capabilities.md) describe the facility-independent Method, Procedure, and Capability documents owned by LAIR and shared with Python extensions.
+- [Portable method definitions](language/capabilities.md) describe the facility-independent Method, Procedure, and Capability documents owned by LAIR and contributed by packages.
 - [Project CLI](../crates/lab-cli/README.md) documents the current `lab` project loop.
 - [VS Code and Cursor](../editors/vscode/README.md) documents editor extension development.
-- The [`lab-compiler`](../crates/lab-compiler/README.md) crate owns the Rust compiler and aggregate IR, [`lab-facility`](../crates/lab-facility/README.md) owns facility-aware allocation services, and [`lab-adapters`](../crates/lab-adapters/README.md) owns concrete device projections; the [Python SDK](../crates/lab-python/README.md) exposes the same checked frontend through PyO3.
+- The [`lab-compiler`](../crates/lab-compiler/README.md) crate owns the Rust compiler and aggregate IR, [`lab-facility`](../crates/lab-facility/README.md) owns facility-aware allocation services, and [`lab-adapters`](../crates/lab-adapters/README.md) owns concrete device projections.
 - [SBOLInventory integration](integrations/sbol-inventory.md) describes zone-derived facility membership, design and evidence provenance, and package setup.
 - [Lab-native Opentrons build specialization](integrations/opentrons-build.md) records the source, dependency, and hardware-lowering boundary for manual and OT-2 output.
-- [PUDU workflow equivalence](integrations/pudu-workflow-equivalence.md) defines and executes the output comparison between the Golden Gate example and PUDU's documented OT-2 workflow.
 
 ## Examples versus specimens
 
@@ -106,4 +106,4 @@ Files under `language/specimens/` are representative language programs used to d
 
 The [Golden Gate example](../examples/golden-gate/README.md) is the end-to-end one: a package that compiles through every currently runnable toolchain path, from designs and workflows to the OT-2 protocols an instrument application can open.
 
-Its [Python counterpart](../examples/golden-gate-python/README.md) describes and checks the same program through `lab.sbol` and the typed Python workflow frontend. The [extended example](../examples/golden-gate-extended/README.md) is the broader language showcase.
+The [extended example](../examples/golden-gate-extended/README.md) is the broader language showcase.

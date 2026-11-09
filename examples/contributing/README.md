@@ -2,21 +2,15 @@
 
 These examples are part of the workspace's tests. Run commands from the repository root. The broader [extension guide](../../docs/contributing/extensions.md) explains ownership, contracts, installation, and current limits.
 
-## Describe science and use it from Python
+## Describe science and the Method that realizes it
 
-`scientific-package/src/science.lab` declares a `homogenize` action that consumes and returns the same physical material lineage. [`methods/homogenize.py`](scientific-package/methods/homogenize.py) uses `from lab.procedures import pipetting as p` to author a 30 µL transfer followed by three 10 µL mixes on one fluid path, then writes `methods/homogenize.json`. The volumes describe this example's preparation. The [Python Procedure guide](../../docs/contributing/python-procedures.md) explains the complete API and its validation boundary.
+`scientific-package/src/science.lab` declares a `homogenize` action that consumes and returns the same physical material lineage. [`methods/homogenize.json`](scientific-package/methods/homogenize.json) is a `lab.method-catalog.v2` document whose Method task carries a `PipettingProgramV1` template: a 30 µL transfer followed by three 10 µL mixes on one fluid path. The volumes describe this example's preparation.
 
 ```sh
-crates/lab-python/.venv/bin/python examples/contributing/scientific-package/methods/homogenize.py
 cargo run --locked -p lab-cli -- check examples/contributing/scientific-package
-cargo run --locked -p lab-cli -- bindings python examples/contributing/scientific-package
-PYTHONPATH=examples/contributing/scientific-package/bindings/python \
-  crates/lab-python/.venv/bin/python examples/contributing/scientific-package/protocol.py
 ```
 
-The last command prints `Package action compiled and refined through its pipetting Method.` It imports the generated action, writes a Python workflow, and refines it against the package's checked interfaces and Method catalog. It stops before facility allocation because this portable package contains no inventory or instrument binding. The SDK must first be installed with `cd crates/lab-python && uv sync --locked --all-groups`.
-
-The generated `.py` and `.pyi` files are checked in for inspection. Regeneration is checked by the CLI test, and SDK tests exercise runtime compilation, generic inference, record constructor result types, and rejection of incompatible material subjects.
+`lab check` validates the source interfaces, the Method graph, and the complete registry composed with the standard library. The package contains no inventory or instrument binding, so it stops before facility allocation. The project integration test compiles and refines the same package through its pipetting Method.
 
 ## Encode a pipetting algorithm in Rust
 
@@ -46,4 +40,4 @@ This compiles the existing Golden Gate package against STAR and ODTC assets, ver
 
 The preview format is an inspection artifact with no hardware executor. A device adapter replaces the file emission with device-specific lowering, narrows feature declarations to what it implements, and tests those device semantics. Runtime support is optional and is registered separately alongside the same adapter registration.
 
-To start a production crate, use `lab new adapter my-handler --driver my.handler`. To install native callbacks into both CLI and SDK, follow the shared application composition and rebuild instructions in the extension guide.
+To start a production crate, use `lab new adapter my-handler --driver my.handler`. To install native callbacks into the CLI, follow the application composition and rebuild instructions in the extension guide.

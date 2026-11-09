@@ -10,7 +10,7 @@ pub const METHOD_CATALOG_SCHEMA_VERSION: &str = "lab.method-catalog.v2";
 /// A versioned, portable collection of facility-independent Method definitions.
 ///
 /// This document is deliberately independent of `lab.toml`: packages name one or more catalog
-/// documents, while this shared contract carries the semantic definitions used by Rust and Python.
+/// documents, while this shared contract carries the semantic definitions every authoring surface serializes.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct MethodCatalogDocument {

@@ -575,7 +575,7 @@ mod tests {
     };
 
     const IMPLEMENTATION: &str =
-        "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2PipettingV1";
+        "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2PipettingV1";
 
     fn id(value: &str) -> LocalId {
         LocalId::new(value).unwrap()

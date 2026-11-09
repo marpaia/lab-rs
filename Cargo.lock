@@ -1663,7 +1663,7 @@ dependencies = [
 
 [[package]]
 name = "lab-adapter-api"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-capability",
  "lab-compiler",
@@ -1678,7 +1678,7 @@ dependencies = [
 
 [[package]]
 name = "lab-adapters"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "hamilton-star",
@@ -1702,7 +1702,7 @@ dependencies = [
 
 [[package]]
 name = "lab-capability"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "schemars",
  "serde",
@@ -1712,7 +1712,7 @@ dependencies = [
 
 [[package]]
 name = "lab-cli"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -1725,7 +1725,6 @@ dependencies = [
  "lab-language",
  "lab-package",
  "lab-project",
- "lab-python-bindings",
  "lab-runfmt",
  "lab-runtime",
  "self-replace",
@@ -1745,7 +1744,7 @@ dependencies = [
 
 [[package]]
 name = "lab-compiler"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "cargo-husky",
@@ -1779,7 +1778,7 @@ dependencies = [
 
 [[package]]
 name = "lab-facility"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-adapter-api",
  "lab-adapters",
@@ -1798,7 +1797,7 @@ dependencies = [
 
 [[package]]
 name = "lab-ide"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-language",
  "serde",
@@ -1806,7 +1805,7 @@ dependencies = [
 
 [[package]]
 name = "lab-ide-wasm"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-adapters",
  "lab-ide",
@@ -1818,7 +1817,7 @@ dependencies = [
 
 [[package]]
 name = "lab-instruments"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "byonoy-hid",
  "inheco-sila",
@@ -1829,7 +1828,7 @@ dependencies = [
 
 [[package]]
 name = "lab-inventory"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-package",
  "sbol-inventory",
@@ -1841,7 +1840,7 @@ dependencies = [
 
 [[package]]
 name = "lab-language"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-capability",
  "serde",
@@ -1850,7 +1849,7 @@ dependencies = [
 
 [[package]]
 name = "lab-language-server"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-ide",
  "lab-language",
@@ -1863,7 +1862,7 @@ dependencies = [
 
 [[package]]
 name = "lab-package"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "semver",
  "serde",
@@ -1873,7 +1872,7 @@ dependencies = [
 
 [[package]]
 name = "lab-project"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "lab-adapter-api",
@@ -1899,34 +1898,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "lab-python"
-version = "0.1.2"
-dependencies = [
- "lab-adapters",
- "lab-compiler",
- "lab-facility",
- "lab-language",
- "lab-project",
- "lab-python-bindings",
- "pyo3",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "lab-python-bindings"
-version = "0.1.2"
-dependencies = [
- "lab-language",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror",
-]
-
-[[package]]
 name = "lab-runfmt"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-capability",
  "lab-instruments",
@@ -1938,7 +1911,7 @@ dependencies = [
 
 [[package]]
 name = "lab-runtime"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "hamilton-star",
@@ -1958,7 +1931,7 @@ dependencies = [
 
 [[package]]
 name = "lab-sbol"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "lab-language",
  "sbol3",
@@ -2588,64 +2561,6 @@ name = "pxfm"
 version = "0.1.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
-
-[[package]]
-name = "pyo3"
-version = "0.28.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91fd8e38a3b50ed1167fb981cd6fd60147e091784c427b8f7183a7ee32c31c12"
-dependencies = [
- "libc",
- "once_cell",
- "portable-atomic",
- "pyo3-build-config",
- "pyo3-ffi",
- "pyo3-macros",
-]
-
-[[package]]
-name = "pyo3-build-config"
-version = "0.28.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e368e7ddfdeb98c9bca7f8383be1648fd84ab466bf2bc015e94008db6d35611e"
-dependencies = [
- "target-lexicon",
-]
-
-[[package]]
-name = "pyo3-ffi"
-version = "0.28.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f29e10af80b1f7ccaf7f69eace800a03ecd13e883acfacc1e5d0988605f651e"
-dependencies = [
- "libc",
- "pyo3-build-config",
-]
-
-[[package]]
-name = "pyo3-macros"
-version = "0.28.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df6e520eff47c45997d2fc7dd8214b25dd1310918bbb2642156ef66a67f29813"
-dependencies = [
- "proc-macro2",
- "pyo3-macros-backend",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "pyo3-macros-backend"
-version = "0.28.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c4cdc218d835738f81c2338f822078af45b4afdf8b2e33cbb5916f108b813acb"
-dependencies = [
- "heck",
- "proc-macro2",
- "pyo3-build-config",
- "quote",
- "syn 2.0.119",
-]
 
 [[package]]
 name = "quick-error"
@@ -3488,12 +3403,6 @@ dependencies = [
  "libc",
  "xattr",
 ]
-
-[[package]]
-name = "target-lexicon"
-version = "0.13.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca"
 
 [[package]]
 name = "tempfile"

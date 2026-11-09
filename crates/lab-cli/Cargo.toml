@@ -27,7 +27,6 @@ lab-runfmt.workspace = true
 lab-runtime = { workspace = true, features = ["hardware"] }
 lab-package.workspace = true
 lab-project.workspace = true
-lab-python-bindings.workspace = true
 self-replace = "1.5.0"
 semver.workspace = true
 serde.workspace = true

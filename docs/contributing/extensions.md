@@ -6,56 +6,25 @@ Choose the integration path from the work you want to contribute:
 
 | User story | Owned changes | Executable example |
 | --- | --- | --- |
-| I want to describe new science and call it from Python | Lab package, Method document, generated bindings | [`scientific-package`](../../examples/contributing/scientific-package) |
-| I want to describe liquid operations in Python | Typed pipetting template, Method task, generated JSON catalog | [`homogenize.py`](../../examples/contributing/scientific-package/methods/homogenize.py) |
+| I want to describe new science and the Methods that realize it | Lab package and a Method document | [`scientific-package`](../../examples/contributing/scientific-package) |
+| I want to describe liquid operations as data | Pipetting template on a Method task in a JSON catalog | [`homogenize.json`](../../examples/contributing/scientific-package/methods/homogenize.json) |
 | I want to encode a pipetting algorithm | One Rust builder registration, a Method selecting it, focused program tests | [`pipetting-extension`](../../examples/contributing/pipetting-extension/src/lib.rs) |
 | I want to add a Hamilton liquid class | A versioned class library and a STAR operational profile | [`hamilton-profile.toml`](../../examples/contributing/hamilton-profile.toml) |
 | I want to lower programs for another instrument | One adapter crate owning its descriptor and callbacks | [`preview-adapter`](../../examples/contributing/preview-adapter/src/lib.rs) |
 
-The examples are built and tested by the workspace and Python SDK checks. [The example guide](../../examples/contributing/README.md) gives commands and expected results. Templates and Rust algorithms produce the same versioned Procedure contract; existing adapters consume that contract without recognizing the scientific operation's name.
+The examples are built and tested by the workspace checks. [The example guide](../../examples/contributing/README.md) gives commands and expected results. Templates and Rust algorithms produce the same versioned Procedure contract; existing adapters consume that contract without recognizing the scientific operation's name.
 
-## Scientific package and Python bindings
+## Scientific package
 
-Write and check the package first, then generate the Python surface from its checked interfaces:
+A scientific package declares types, facets, actions, and workflows in Lab under `src/` and names the Method documents that realize its actions in `lab.toml`:
 
 ```sh
 lab check path/to/package
-lab bindings python path/to/package
 ```
 
-The default output is `bindings/python` under the package root. Every checked module produces a runtime `.py` module and a `.pyi` typing stub. The runtime objects retain their exact `(module, local)` definition identity; stubs preserve named generic parameters and bounds, roles, function, action, and workflow inputs, package-qualified nominal types, facet states, constructor results, and exact result arity and types. Python keywords are escaped without changing the underlying Lab name. Before returning any files, the generator checks the complete module for collisions among exports, produced artifact types, facet states, typing helpers, import helpers, and normalized module paths. An ambiguous package is rejected before the CLI writes anything. There is no handwritten Python mirror to keep synchronized.
-
-Dynamic Python design factories such as `lab.buy(..., state=...)` do not currently infer every facet in mypy. Where a factory creates a facet-qualified reference, annotate or cast that reference to its actual `DesignReference[...]` type; the Lab checker still validates the authored facet. Generated action calls and `wf.perform` retain their result types.
-
-The output root also contains `.lab-python-bindings.json`. On the next generation Lab removes only obsolete paths named by that manifest, so a renamed Lab module cannot survive as importable stale Python and handwritten neighbors are never treated as generated files.
-
-The bundled standard library is not privileged. It uses the same renderer:
-
-```sh
-lab bindings python std --out-dir crates/lab-python/python/lab
-```
-
-When Python code consumes bindings generated from an ordinary package, check the emitted entry against that package's compiled interfaces and name the entry explicitly when refining or planning:
-
-```python
-program = lab.check(my_protocol.module, project="path/to/package")
-refined = lab.refine(
-    program,
-    entry_module="my_protocol",
-    project="path/to/package",
-)
-planned = lab.plan(
-    program,
-    entry_module="my_protocol",
-    project="path/to/package",
-)
-```
-
-The application service contributes the package modules, Methods, Procedures, inventory, and adapters exactly once. An imported generated action or workflow therefore resolves to its checked package definition; Python does not copy or reinterpret that definition.
+`lab check` validates the source interfaces, every named Method document, and the complete registry composed with dependencies and the standard library. A program in another package imports the checked interface and calls its actions and workflows; the application service contributes the package modules, Methods, Procedures, inventory, and adapters exactly once, so an imported action resolves to its checked package definition.
 
 ## Method pack
-
-For pipetting, start with [Author a pipetting Method in Python](python-procedures.md). `from lab.procedures import pipetting as p` provides logical vessel handles, exact quantities, typed parameter references, and transfer, distribution, and mix operations. It emits the existing template contract, so a Method author does not need to handwrite nested JSON or change Rust.
 
 ```sh
 lab new method-pack liquid-methods
@@ -121,7 +90,7 @@ After parsing and semantic checks, a profile validator calls `lab_adapter_api::c
 
 Reviewed-document loading, simulation, and live hardware execution are an optional second layer in `lab-adapters`. This keeps an adapter that only contributes planning and file lowering free of robot SDKs and runtime dependencies. Runtime-capable applications may attach `RuntimeDocumentRegistration` records with `AdapterRuntimeRegistrationExt`; the runtime validates those records against the same descriptor before use.
 
-## Install a Rust contribution in the CLI and Python SDK
+## Install a Rust contribution in the CLI
 
 Rust extensions are statically linked. The shared application composition is [`application_extensions`](../../crates/lab-project/src/extensions.rs). Add a path or versioned crate dependency under `[dependencies]` in `crates/lab-project/Cargo.toml`, then add its registration there:
 
@@ -134,19 +103,18 @@ Ok(ApplicationExtensions {
 })
 ```
 
-Both frontends use this composition for adapter discovery/profile validation and Method checking/refinement/planning/lowering. CLI reviewed execution also uses the composed adapter registry. Built-in Procedures own their registrations alongside their domain implementation; built-in adapters own their descriptors, feasibility/lowering callbacks, and optional runtime documents in their device modules. The lists assembling these registrations contain no device-specific callback bodies.
+The CLI and any other embedder use this composition for adapter discovery, profile validation, Method checking, refinement, planning, and lowering. CLI reviewed execution also uses the composed adapter registry. Built-in Procedures own their registrations alongside their domain implementation; built-in adapters own their descriptors, feasibility/lowering callbacks, and optional runtime documents in their device modules. The lists assembling these registrations contain no device-specific callback bodies.
 
 Build and install the changed toolchain from the repository root:
 
 ```sh
 cargo install --locked --path crates/lab-cli --force
-(cd crates/lab-python && uv sync --locked --all-groups --reinstall-package lab-compiler)
 ```
 
-The latter rebuilds the local editable SDK. For distribution, build a wheel with `maturin build --locked --release --manifest-path crates/lab-python/Cargo.toml` and install that wheel in the consuming environment. Installing a Python package or putting a Rust crate on disk does not register its native callbacks in an already-built compiler. Pure Lab packages and Method templates need no native rebuild; use package dependencies and regenerate their Python bindings.
+Putting a Rust crate on disk does not register its native callbacks in an already-built compiler. Pure Lab packages and Method templates need no native rebuild; use package dependencies.
 
 Embedders can instead call `ProjectCompilation::load_with_extensions(path, adapters, procedures)` with an explicit composition. Duplicate IDs, unknown builders, and contract mismatches are rejected at composition/package validation. This is a build-time integration point, not a dynamic plugin loader.
 
 ## Internal machinery
 
-The facility solver and Pliron are deliberately not extension points. Package interfaces, Method documents, Procedure templates, contracts and builders, adapter registrations, and generated Python modules exchange owned data across those internals. [Decision 0055](../language/decisions/0055-solving-and-pliron-are-compiler-internals.md) records what each internal tool owns, what it must not own, and the evidence required to replace it.
+The facility solver and Pliron are deliberately not extension points. Package interfaces, Method documents, Procedure templates, contracts and builders, and adapter registrations exchange owned data across those internals. [Decision 0055](../language/decisions/0055-solving-and-pliron-are-compiler-internals.md) records what each internal tool owns, what it must not own, and the evidence required to replace it.

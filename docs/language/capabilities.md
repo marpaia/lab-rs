@@ -31,7 +31,7 @@ A validated program derives its capability formula. The pipetting formula reques
 
 ## Portable Method contract
 
-Method authors use the RDF-free `lab_compiler::method` API or the equivalent typed Python `lab.methods` API. A `MethodDefinition` contains:
+Method authors use the RDF-free `lab_compiler::method` API or write a `lab.method-catalog.v2` document directly. A `MethodDefinition` contains:
 
 - one stable absolute Method IRI and one exact Intent operation identity;
 - a typed input and output signature shared by all alternatives for that Intent;
@@ -105,6 +105,3 @@ Shared typed Procedure views preserve descriptive operation identity and validat
 
 One independently executable child document realizes one exact Procedure task and names its complete non-empty requirement set. For an atomic formula, invocation validation requires those requirements to share one Asset, adapter binding, and Procedure implementation. Runtime preserves that set on one `Execute` node and dispatches the reviewed document once.
 
-## Python uptake
-
-Python-authored Methods serialize the same LAIR-owned Method document contract and are validated by Rust. `MethodCatalog.write(path)` writes a versioned package document; the `include_standard` authoring option controls in-memory composition and is not serialized into that portable document. `lab.refine` constructs the same refined LAIR and planning problem as the native frontend. `lab.plan` and `lab.plan_project` load package-contributed catalogs, compose any additional Python Methods, call the shared `lab-project` facility service, and return typed Method, Procedure task, canonical program, material, requirement, offering, Asset, adapter, and invocation views. `lab.procedures` exposes the same `PipettingProgramV1` and `ThermalProgramV1` structures with exact `Decimal` quantities; it does not reimplement program construction, validation, capability derivation, or allocation. `lab.adapters` exposes the exact built-in adapter catalog and validates operational profiles through the Rust implementation.

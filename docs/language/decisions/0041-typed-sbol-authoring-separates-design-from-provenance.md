@@ -2,8 +2,11 @@
 
 ## Status
 
-Accepted. Extends [0027](0027-provenance-is-stated-per-thing.md) to the Python
-frontend.
+Superseded by [0057](0057-python-authoring-lives-outside-lab.md). The Python
+frontend this record describes is not part of the Lab toolchain. The
+distinction it states, that a design says what the biology is while a
+declaration says how a laboratory obtains it, is carried by Lab source and by
+[0027](0027-provenance-is-stated-per-thing.md).
 
 ## Context
 

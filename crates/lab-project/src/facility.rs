@@ -188,7 +188,7 @@ impl LabProject {
 
 /// Plans an explicitly supplied, already checked program against one package's facility context.
 ///
-/// This is the embedding boundary used by non-file frontends such as Python. The caller owns
+/// This is the embedding boundary for programs that do not come from package files. The caller owns
 /// frontend checking and module order; the package contributes only inventory selection, planning
 /// policy, and local adapter configuration.
 pub(crate) fn plan_modules_for_package(

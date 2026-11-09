@@ -885,9 +885,9 @@ shared = { path = "../shared" }
                 .map(|method| method.id.as_str())
                 .collect::<std::collections::BTreeSet<_>>(),
             std::collections::BTreeSet::from([
-                "https://www.lab-compiler.org/ns/method#manual-recovery",
-                "https://www.lab-compiler.org/ns/method#controlled-recovery",
-                "https://www.lab-compiler.org/ns/method#automated-recovery",
+                "https://lab-lang.org/ns/method#manual-recovery",
+                "https://lab-lang.org/ns/method#controlled-recovery",
+                "https://lab-lang.org/ns/method#automated-recovery",
                 "https://example.org/method/custom-recovery",
             ])
         );
@@ -1008,7 +1008,7 @@ version = "0.1.0"
         );
         let application = ProjectCompilation::load(root).unwrap();
         let analyses = application.analyze_modules(&[(
-            "python.entry".to_owned(),
+            "memory.entry".to_owned(),
             r#"use demo.flows
 
 workflow main() -> Integer:

@@ -1,42 +1,39 @@
 //! Stable identities used by built-in Procedure contracts and their derived facility demands.
 
 pub const PIPETTING_PROGRAM_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1";
-pub const THERMAL_PROGRAM_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-contract#ThermalProgramV1";
+    "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1";
+pub const THERMAL_PROGRAM_V1: &str = "https://lab-lang.org/ns/procedure-contract#ThermalProgramV1";
 
 pub const SETUP_GOLDEN_GATE_BUILDER_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-builder#SetupGoldenGateV1";
+    "https://lab-lang.org/ns/procedure-builder#SetupGoldenGateV1";
 pub const SERIAL_DILUTION_BUILDER_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-builder#SerialDilutionV1";
+    "https://lab-lang.org/ns/procedure-builder#SerialDilutionV1";
 pub const CYCLE_GOLDEN_GATE_BUILDER_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-builder#GoldenGateThermalCycleV1";
+    "https://lab-lang.org/ns/procedure-builder#GoldenGateThermalCycleV1";
 pub const PREPARE_CHEMICAL_TRANSFORMATION_BUILDER_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-builder#PrepareChemicalTransformationV1";
+    "https://lab-lang.org/ns/procedure-builder#PrepareChemicalTransformationV1";
 pub const HEAT_SHOCK_TRANSFORMATION_BUILDER_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-builder#HeatShockTransformationV1";
+    "https://lab-lang.org/ns/procedure-builder#HeatShockTransformationV1";
 pub const ADD_RECOVERY_MEDIUM_BUILDER_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-builder#AddRecoveryMediumV1";
+    "https://lab-lang.org/ns/procedure-builder#AddRecoveryMediumV1";
 pub const INCUBATE_RECOVERY_CULTURE_BUILDER_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-builder#IncubateRecoveryCultureV1";
+    "https://lab-lang.org/ns/procedure-builder#IncubateRecoveryCultureV1";
 pub const PLATE_DILUTED_CULTURE_BUILDER_V1: &str =
-    "https://www.lab-compiler.org/ns/procedure-builder#PlateDilutedCultureV1";
+    "https://lab-lang.org/ns/procedure-builder#PlateDilutedCultureV1";
 
-pub const SETUP_GOLDEN_GATE: &str =
-    "https://www.lab-compiler.org/ns/procedure#SetupGoldenGateReaction";
-pub const PROVISION_MATERIAL: &str = "https://www.lab-compiler.org/ns/procedure#ProvisionMaterial";
-pub const SERIAL_DILUTION: &str = "https://www.lab-compiler.org/ns/procedure#SeriallyDiluteCulture";
+pub const SETUP_GOLDEN_GATE: &str = "https://lab-lang.org/ns/procedure#SetupGoldenGateReaction";
+pub const PROVISION_MATERIAL: &str = "https://lab-lang.org/ns/procedure#ProvisionMaterial";
+pub const SERIAL_DILUTION: &str = "https://lab-lang.org/ns/procedure#SeriallyDiluteCulture";
 pub const CYCLE_GOLDEN_GATE: &str =
-    "https://www.lab-compiler.org/ns/procedure#ThermalCycleGoldenGateReaction";
+    "https://lab-lang.org/ns/procedure#ThermalCycleGoldenGateReaction";
 pub const PREPARE_CHEMICAL_TRANSFORMATION: &str =
-    "https://www.lab-compiler.org/ns/procedure#PrepareChemicalTransformation";
+    "https://lab-lang.org/ns/procedure#PrepareChemicalTransformation";
 pub const HEAT_SHOCK_TRANSFORMATION: &str =
-    "https://www.lab-compiler.org/ns/procedure#HeatShockTransformation";
-pub const ADD_RECOVERY_MEDIUM: &str = "https://www.lab-compiler.org/ns/procedure#AddRecoveryMedium";
+    "https://lab-lang.org/ns/procedure#HeatShockTransformation";
+pub const ADD_RECOVERY_MEDIUM: &str = "https://lab-lang.org/ns/procedure#AddRecoveryMedium";
 pub const INCUBATE_RECOVERY_CULTURE: &str =
-    "https://www.lab-compiler.org/ns/procedure#IncubateRecoveryCulture";
-pub const PLATE_DILUTED_CULTURE: &str =
-    "https://www.lab-compiler.org/ns/procedure#PlateDilutedCulture";
+    "https://lab-lang.org/ns/procedure#IncubateRecoveryCulture";
+pub const PLATE_DILUTED_CULTURE: &str = "https://lab-lang.org/ns/procedure#PlateDilutedCulture";
 
 pub const METERED_LIQUID_TRANSFER: &str = "https://sbol.io/ns/capability#MeteredLiquidTransfer";
 pub const IN_WELL_MIXING: &str = "https://sbol.io/ns/capability#InWellMixing";

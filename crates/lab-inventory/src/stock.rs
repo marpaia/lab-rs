@@ -5,9 +5,9 @@ use crate::{InventorySnapshot, MaterialLotCatalogError};
 use sbol3::{Iri, Term};
 use std::collections::BTreeMap;
 
-pub const ALIQUOT_VOLUME_UL: &str = "https://www.lab-compiler.org/ns/inventory#aliquotVolumeUl";
-pub const ALIQUOT_COUNT: &str = "https://www.lab-compiler.org/ns/inventory#aliquotCount";
-pub const DEAD_VOLUME_UL: &str = "https://www.lab-compiler.org/ns/inventory#deadVolumeUl";
+pub const ALIQUOT_VOLUME_UL: &str = "https://lab-lang.org/ns/inventory#aliquotVolumeUl";
+pub const ALIQUOT_COUNT: &str = "https://lab-lang.org/ns/inventory#aliquotCount";
+pub const DEAD_VOLUME_UL: &str = "https://lab-lang.org/ns/inventory#deadVolumeUl";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct StockAliquots {
@@ -73,7 +73,7 @@ mod tests {
             r#"
 @prefix fac: <https://sbol.io/ns/facility#> .
 @prefix inv: <https://sbol.io/ns/inventory#> .
-@prefix lab: <https://www.lab-compiler.org/ns/inventory#> .
+@prefix lab: <https://lab-lang.org/ns/inventory#> .
 @prefix sbol: <http://sbols.org/v3#> .
 @prefix ex: <https://example.org/stock/> .
 ex:facility a sbol:TopLevel, fac:Facility ; sbol:displayId "facility" ; sbol:hasNamespace <https://example.org/stock> .

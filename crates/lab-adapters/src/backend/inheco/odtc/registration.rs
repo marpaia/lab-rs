@@ -23,7 +23,7 @@ use crate::backend::adapters::{
 };
 
 const ODTC_THERMAL_IMPLEMENTATION: &str =
-    "https://www.lab-compiler.org/ns/adapter-implementation#InhecoOdtcThermalV1";
+    "https://lab-lang.org/ns/adapter-implementation#InhecoOdtcThermalV1";
 
 const ODTC_THERMAL_FEATURES: &[ProgramFeature] = &[
     ProgramFeature::ThermalStageRepeat,

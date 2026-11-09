@@ -47,11 +47,9 @@ Focused contributors can start at the extension point they own:
 ```sh
 lab new method-pack thermal-methods
 lab new adapter acme-cycler --driver acme.cycler
-lab bindings python thermal-methods
-lab bindings python std --out-dir crates/lab-python/python/lab
 ```
 
-The Method-pack scaffold is conformed by `lab check`; the adapter scaffold contains a registration and composition test against the adapter API. `lab bindings python` compiles a package and emits importable runtime modules plus `.pyi` stubs from its checked `ModuleInterface` values. The generated signatures preserve named function, action, and workflow inputs, result types, facet states, package-qualified nominal types, and stable definition identities. Python-safe aliases map back to exact Lab names at runtime. A generated-file manifest safely removes stale modules on later runs. Bundled standard-library bindings go through the same renderer.
+The Method-pack scaffold is conformed by `lab check`; the adapter scaffold contains a registration and composition test against the adapter API.
 
 ## Facility-derived lowering
 

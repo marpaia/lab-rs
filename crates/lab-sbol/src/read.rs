@@ -9,7 +9,7 @@
 //!
 //! Declarations are built rather than printed. Rendering Lab source and parsing
 //! it back would work and would be a mistake: errors would point at text nobody
-//! wrote, which is the cost the Python SDK paid for exactly this shortcut.
+//! wrote.
 //!
 //! Provenance is the one thing an imported design cannot carry. Whether a
 //! laboratory builds a plasmid or orders it is a fact about that laboratory and

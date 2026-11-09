@@ -1,8 +1,9 @@
-//! Statically linked application extensions shared by the CLI and Python SDK.
+//! Statically linked application extensions shared by every embedder of `lab-project`.
 //!
 //! Add a crate dependency to `lab-project` and compose its registration in
-//! `application_extensions`. Both frontends then use that exact build composition
-//! for discovery, checking, refinement, planning, lowering, and reviewed execution.
+//! `application_extensions`. The CLI and any other embedder then use that exact
+//! build composition for discovery, checking, refinement, planning, lowering, and
+//! reviewed execution.
 
 use lab_adapter_api::{AdapterProfileContractError, AdapterRegistry};
 use lab_compiler::procedure::{ProcedureCompiler, ProcedureCompilerError};

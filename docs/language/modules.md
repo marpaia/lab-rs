@@ -152,7 +152,7 @@ facility = "https://example.org/facilities/tet-lab"
 
 [[planning.methods]]
 source-operation = "std.bio.build.realize"
-method = "https://www.lab-compiler.org/ns/method#temperature-staged-golden-gate"
+method = "https://lab-lang.org/ns/method#temperature-staged-golden-gate"
 
 [[planning.assets]]
 asset = "https://example.org/facilities/tet-lab/star-1"

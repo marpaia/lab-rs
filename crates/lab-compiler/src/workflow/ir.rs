@@ -33,10 +33,10 @@ use crate::ir::attributes::{require_string, string_vec};
 use crate::method::{PortType, ProcedureValue};
 
 /// Namespace for material states named by checked action result types.
-pub const STATE_NS: &str = "https://www.lab-compiler.org/ns/material-state#";
+pub const STATE_NS: &str = "https://lab-lang.org/ns/material-state#";
 
 /// Namespace for non-physical data kinds named by checked action result types.
-pub const DATA_NS: &str = "https://www.lab-compiler.org/ns/data-kind#";
+pub const DATA_NS: &str = "https://lab-lang.org/ns/data-kind#";
 
 /// One abstract material state visible in a source-level workflow.
 #[pliron_type(

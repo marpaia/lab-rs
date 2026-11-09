@@ -15,8 +15,8 @@ use crate::procedure::{
 
 /// An open, versioned operational Procedure payload.
 ///
-/// The envelope remains ordinary serialized data so package and Python extensions do not depend on
-/// compiler IR. A contract registry validates and projects the payload into a typed program before
+/// The envelope is ordinary serialized data so package extensions do not depend on compiler
+/// IR. A contract registry validates and projects the payload into a typed program before
 /// planning or adapter code consumes it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]

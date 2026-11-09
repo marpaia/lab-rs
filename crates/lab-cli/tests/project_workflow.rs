@@ -111,20 +111,20 @@ fn task_artifact(task: &Value) -> &str {
 fn with_portable_manual_method_pins(manifest: String) -> String {
     manifest
         .replace(
-            "https://www.lab-compiler.org/ns/method#temperature-staged-golden-gate",
-            "https://www.lab-compiler.org/ns/method#automated-golden-gate",
+            "https://lab-lang.org/ns/method#temperature-staged-golden-gate",
+            "https://lab-lang.org/ns/method#automated-golden-gate",
         )
         .replace(
-            "https://www.lab-compiler.org/ns/method#automated-chemical-transformation",
-            "https://www.lab-compiler.org/ns/method#manual-chemical-transformation",
+            "https://lab-lang.org/ns/method#automated-chemical-transformation",
+            "https://lab-lang.org/ns/method#manual-chemical-transformation",
         )
         .replace(
-            "https://www.lab-compiler.org/ns/method#automated-recovery",
-            "https://www.lab-compiler.org/ns/method#manual-recovery",
+            "https://lab-lang.org/ns/method#automated-recovery",
+            "https://lab-lang.org/ns/method#manual-recovery",
         )
         .replace(
-            "https://www.lab-compiler.org/ns/method#automated-antibiotic-selection",
-            "https://www.lab-compiler.org/ns/method#manual-antibiotic-selection",
+            "https://lab-lang.org/ns/method#automated-antibiotic-selection",
+            "https://lab-lang.org/ns/method#manual-antibiotic-selection",
         )
 }
 
@@ -165,14 +165,14 @@ fn assert_serial_dilutions_use_pipetting(
         .iter()
         .flat_map(|method| method["tasks"].as_array().unwrap())
         .filter(|task| {
-            task["operation"] == "https://www.lab-compiler.org/ns/procedure#SeriallyDiluteCulture"
+            task["operation"] == "https://lab-lang.org/ns/procedure#SeriallyDiluteCulture"
         })
         .collect::<Vec<_>>();
     assert_eq!(tasks.len(), 2);
     for task in tasks {
         assert_eq!(
             task["program"]["contract"],
-            "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1"
+            "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1"
         );
         assert!(
             task["program"]["body"]["vessels"]
@@ -226,15 +226,14 @@ fn assert_golden_gate_uses_thermal_program(
         .iter()
         .flat_map(|method| method["tasks"].as_array().unwrap())
         .filter(|task| {
-            task["operation"]
-                == "https://www.lab-compiler.org/ns/procedure#ThermalCycleGoldenGateReaction"
+            task["operation"] == "https://lab-lang.org/ns/procedure#ThermalCycleGoldenGateReaction"
         })
         .collect::<Vec<_>>();
     assert_eq!(tasks.len(), 2);
     for task in tasks {
         assert_eq!(
             task["program"]["contract"],
-            "https://www.lab-compiler.org/ns/procedure-contract#ThermalProgramV1"
+            "https://lab-lang.org/ns/procedure-contract#ThermalProgramV1"
         );
         let program = &task["program"]["body"];
         assert_eq!(program["load"]["input"], 0);
@@ -339,7 +338,7 @@ fn new_check_build_and_metadata_form_one_project_loop() {
     );
     assert_eq!(
         problem["choices"][0]["candidates"][0]["method"],
-        "https://www.lab-compiler.org/ns/method#manual-artifact-realization"
+        "https://lab-lang.org/ns/method#manual-artifact-realization"
     );
     assert_eq!(
         problem["choices"][0]["candidates"][0]["tasks"][0]["requirements"][0]["capability_kind"],
@@ -361,37 +360,6 @@ fn new_check_build_and_metadata_form_one_project_loop() {
     );
 
     std::fs::remove_dir_all(&project).unwrap();
-}
-
-#[test]
-fn the_contribution_example_bindings_are_generated_from_its_checked_package() {
-    let example = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../examples/contributing/scientific-package");
-    let output = tempfile::tempdir().unwrap();
-    let generated = run(&[
-        "bindings",
-        "python",
-        example.to_str().unwrap(),
-        "--out-dir",
-        output.path().to_str().unwrap(),
-    ]);
-    assert!(
-        generated.status.success(),
-        "{}",
-        String::from_utf8_lossy(&generated.stderr)
-    );
-    let mut count = 0;
-    for path in walk_files(output.path()) {
-        let relative = path.strip_prefix(output.path()).unwrap();
-        assert_eq!(
-            fs::read(&path).unwrap(),
-            fs::read(example.join("bindings/python").join(relative)).unwrap(),
-            "stale binding {}",
-            relative.display()
-        );
-        count += 1;
-    }
-    assert!(count >= 4);
 }
 
 #[test]
@@ -513,37 +481,6 @@ fn focused_scaffolds_expose_their_conformance_paths() {
 }
 
 #[test]
-fn python_bindings_are_generated_from_the_checked_package_interface() {
-    let project = temporary_project();
-    let project_text = project.to_string_lossy().into_owned();
-    let created = run(&["new", "project", &project_text, "--name", "binding-fixture"]);
-    assert!(created.status.success());
-
-    let generated = run(&["bindings", "python", &project_text]);
-    assert!(
-        generated.status.success(),
-        "{}",
-        String::from_utf8_lossy(&generated.stderr)
-    );
-    let runtime = project.join("bindings/python/binding_fixture/programs/main.py");
-    let stub = project.join("bindings/python/binding_fixture/programs/main.pyi");
-    assert!(runtime.is_file());
-    assert!(stub.is_file());
-    assert!(
-        std::fs::read_to_string(runtime)
-            .unwrap()
-            .contains("ImportedWorkflow(")
-    );
-    assert!(
-        std::fs::read_to_string(stub)
-            .unwrap()
-            .contains("-> WorkflowCall[")
-    );
-
-    std::fs::remove_dir_all(project).unwrap();
-}
-
-#[test]
 fn plan_binds_reachable_requirements_to_an_exact_facility_offering() {
     let project = temporary_project();
     std::fs::create_dir_all(project.join("src/programs")).unwrap();
@@ -618,7 +555,7 @@ ex:operator a sbol:TopLevel, fac:Asset ; sbol:displayId "operator" ;
     );
     assert_eq!(
         solution["selections"][0]["method"],
-        "https://www.lab-compiler.org/ns/method#manual-artifact-realization"
+        "https://lab-lang.org/ns/method#manual-artifact-realization"
     );
     let requirements = solution_requirements(&solution);
     assert_eq!(requirements.len(), 1);
@@ -639,7 +576,7 @@ ex:operator a sbol:TopLevel, fac:Asset ; sbol:displayId "operator" ;
     );
     assert_eq!(
         plan["planning"]["methods"][0]["method"],
-        "https://www.lab-compiler.org/ns/method#manual-artifact-realization"
+        "https://lab-lang.org/ns/method#manual-artifact-realization"
     );
     assert_eq!(plan["inventory"]["document"], "inventory-source.ttl");
     assert_eq!(
@@ -1462,7 +1399,7 @@ fn build_emits_facility_selected_protocol_bundles_and_documents() {
         .iter()
         .flat_map(|method| method["tasks"].as_array().unwrap())
         .find(|task| {
-            task["operation"] == "https://www.lab-compiler.org/ns/procedure#SetupGoldenGateReaction"
+            task["operation"] == "https://lab-lang.org/ns/procedure#SetupGoldenGateReaction"
         })
         .unwrap();
     assert_eq!(
@@ -1481,12 +1418,14 @@ fn build_emits_facility_selected_protocol_bundles_and_documents() {
             "https://sbol.io/ns/capability#VesselRelativeLiquidAccess",
         ])
     );
-    assert!(normalized_setup["requirements"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .all(|requirement| requirement["procedure_implementation"]
-            == "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2PipettingV1"));
+    assert!(
+        normalized_setup["requirements"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|requirement| requirement["procedure_implementation"]
+                == "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2PipettingV1")
+    );
     let execution_plan = read_json(out_dir.join("plan.execution.json"));
     let setup_execute_node = execution_plan["nodes"]
         .as_array()
@@ -1526,7 +1465,7 @@ fn build_emits_facility_selected_protocol_bundles_and_documents() {
             })
             .collect::<std::collections::BTreeSet<_>>(),
         std::collections::BTreeSet::from([
-            "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2PipettingV1",
+            "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2PipettingV1",
         ])
     );
 
@@ -1634,20 +1573,20 @@ fn the_golden_gate_facility_plan_binds_canonical_pipetting_to_the_ot2() {
         binding["asset"] == "https://example.org/golden-gate/opentrons_ot2"
             && binding["adapter"]["driver"] == "opentrons.ot2"
             && binding["adapter"]["procedure_implementation"]
-                == "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2PipettingV1"
+                == "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2PipettingV1"
     }));
     let invocations = read_json(out_dir.join("compiler/adapter-invocations.json"));
     assert_serial_dilutions_use_pipetting(
         &invocations,
         "https://example.org/golden-gate/opentrons_ot2",
         "opentrons.ot2",
-        "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2PipettingV1",
+        "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2PipettingV1",
     );
     assert_golden_gate_uses_thermal_program(
         &invocations,
         "https://example.org/golden-gate/opentrons_ot2",
         "opentrons.ot2",
-        "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2ThermalV1",
+        "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2ThermalV1",
     );
 
     let lowering = read_json(out_dir.join("facility_lowering.json"));
@@ -1663,8 +1602,8 @@ fn the_golden_gate_facility_plan_binds_canonical_pipetting_to_the_ot2() {
     assert_eq!(
         route["procedure_implementations"],
         serde_json::json!([
-            "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2PipettingV1",
-            "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsOt2ThermalV1",
+            "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2PipettingV1",
+            "https://lab-lang.org/ns/adapter-implementation#OpentronsOt2ThermalV1",
         ])
     );
     assert!(route.get("scope").is_none());
@@ -1690,7 +1629,7 @@ fn the_golden_gate_facility_plan_binds_canonical_pipetting_to_the_ot2() {
     let execution_plan = read_json(out_dir.join("plan.execution.json"));
     assert_eq!(
         execution_plan["planning"]["methods"][0]["method"],
-        "https://www.lab-compiler.org/ns/method#temperature-staged-golden-gate"
+        "https://lab-lang.org/ns/method#temperature-staged-golden-gate"
     );
     assert_eq!(
         execution_plan["planning"]["allocated_lair"]["path"],
@@ -1724,10 +1663,10 @@ fn the_golden_gate_facility_plan_binds_canonical_pipetting_to_the_ot2() {
             .to_owned()
     };
     let assembly_setup = node_id(
-        "std-bio-build-realize-0::https://www.lab-compiler.org/ns/method#temperature-staged-golden-gate::setup-reaction",
+        "std-bio-build-realize-0::https://lab-lang.org/ns/method#temperature-staged-golden-gate::setup-reaction",
     );
     let assembly_cycle = node_id(
-        "std-bio-build-realize-0::https://www.lab-compiler.org/ns/method#temperature-staged-golden-gate::cycle-reaction",
+        "std-bio-build-realize-0::https://lab-lang.org/ns/method#temperature-staged-golden-gate::cycle-reaction",
     );
     assert_ne!(assembly_setup, assembly_cycle);
     assert!(
@@ -1742,10 +1681,10 @@ fn the_golden_gate_facility_plan_binds_canonical_pipetting_to_the_ot2() {
     );
     for index in 0..2 {
         let assembly_setup = node_id(&format!(
-            "std-bio-build-realize-{index}::https://www.lab-compiler.org/ns/method#temperature-staged-golden-gate::setup-reaction",
+            "std-bio-build-realize-{index}::https://lab-lang.org/ns/method#temperature-staged-golden-gate::setup-reaction",
         ));
         let assembly_cycle = node_id(&format!(
-            "std-bio-build-realize-{index}::https://www.lab-compiler.org/ns/method#temperature-staged-golden-gate::cycle-reaction",
+            "std-bio-build-realize-{index}::https://lab-lang.org/ns/method#temperature-staged-golden-gate::cycle-reaction",
         ));
         let cell_provision = node_id(&format!("std-lab-plasmid-provision-{}::", index * 2));
         let transform = execution_nodes
@@ -2075,13 +2014,13 @@ ex:inheco_odtc
         &invocations,
         "https://example.org/golden-gate/hamilton_star",
         "hamilton.star",
-        "https://www.lab-compiler.org/ns/adapter-implementation#HamiltonStarPipettingV1",
+        "https://lab-lang.org/ns/adapter-implementation#HamiltonStarPipettingV1",
     );
     assert_golden_gate_uses_thermal_program(
         &invocations,
         "https://example.org/golden-gate/inheco_odtc",
         "inheco.odtc",
-        "https://www.lab-compiler.org/ns/adapter-implementation#InhecoOdtcThermalV1",
+        "https://lab-lang.org/ns/adapter-implementation#InhecoOdtcThermalV1",
     );
 
     let star_route = routes
@@ -2505,13 +2444,13 @@ fn a_facility_binding_selects_the_flex_adapter_and_protocol_format() {
         &invocations,
         "https://example.org/golden-gate/opentrons_flex",
         "opentrons.flex",
-        "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsFlexPipettingV1",
+        "https://lab-lang.org/ns/adapter-implementation#OpentronsFlexPipettingV1",
     );
     assert_golden_gate_uses_thermal_program(
         &invocations,
         "https://example.org/golden-gate/opentrons_flex",
         "opentrons.flex",
-        "https://www.lab-compiler.org/ns/adapter-implementation#OpentronsFlexThermalV1",
+        "https://lab-lang.org/ns/adapter-implementation#OpentronsFlexThermalV1",
     );
 
     let protocol: Value = serde_json::from_str(

@@ -1563,7 +1563,7 @@ fn unit_iri(unit: &str) -> Result<UnitIri, String> {
         "g/L" => "http://qudt.org/vocab/unit/GM-PER-L".to_owned(),
         "mM" => "http://qudt.org/vocab/unit/MilliMOL-PER-L".to_owned(),
         other => format!(
-            "https://www.lab-compiler.org/ns/unit#{}",
+            "https://lab-lang.org/ns/unit#{}",
             other
                 .as_bytes()
                 .iter()

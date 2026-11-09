@@ -28,10 +28,10 @@ use crate::backend::adapters::{
 };
 
 const SIMULATOR_PIPETTING_IMPLEMENTATION: &str =
-    "https://www.lab-compiler.org/ns/adapter-implementation#LabSimulatorPipettingV1";
+    "https://lab-lang.org/ns/adapter-implementation#LabSimulatorPipettingV1";
 
 const SIMULATOR_THERMAL_IMPLEMENTATION: &str =
-    "https://www.lab-compiler.org/ns/adapter-implementation#LabSimulatorThermalV1";
+    "https://lab-lang.org/ns/adapter-implementation#LabSimulatorThermalV1";
 
 const SIMULATOR_PIPETTING_FEATURES: &[ProgramFeature] = &[
     ProgramFeature::Transfer,

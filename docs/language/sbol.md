@@ -1039,18 +1039,13 @@ diagnostics bar this repository holds itself to.
 Gate `lab build` on `Document::check_complete()`. A Lab program that compiles
 emits valid SBOL by construction, or it does not compile.
 
-## What this does to the Python problem
+## Python laboratories work with SBOL, not with Lab source
 
-`marpaia/python` answers "how do I write Lab from Python". That is the wrong
-question, and needing a source map to report errors is the symptom.
-
-The right question is "how does a Python lab work with Lab designs", and SBOL
-answers it with no Lab-specific bridge at all:
+Authoring Lab from Python is not a frontend this repository hosts; [decision 0057](decisions/0057-python-authoring-lives-outside-lab.md) records the boundary. The question a Python laboratory actually has is "how do I work with Lab designs", and SBOL answers it with no Lab-specific bridge at all:
 
 - Lab emits SBOL. Python reads it with `sbol`, the `sbol-py` bindings, which
   wrap **the same Rust core the compiler used to write it**. No serialization
-  mismatch, no second model, no generated mirror to keep current, no codegen
-  staleness test.
+  mismatch, no second model, no generated mirror to keep current.
 - Analysis, plotting, LIMS integration, and notebook work happen against
   `sbol.Document`, an API that already exists, is already documented, and
   already covers SBOL 2, GenBank, and FASTA.
@@ -1058,47 +1053,9 @@ answers it with no Lab-specific bridge at all:
   `CheckedModule`, so the same file works in libSBOLj3, pySBOL3, SynBioHub, and
   Benchling.
 
-What remains for a `lab` Python package is small and honest: run the compiler,
-get diagnostics, get the emitted `sbol.Document`. A subprocess wrapper and a
-re-export, not 1,900 lines of expression AST and frame introspection.
-
-The `sbol-py` README already states the principle this repository holds about
-SDKs: "The API is idiomatic Python, not a clone of pySBOL3's mutable graph."
-Mapping concepts onto the host language rather than mimicking a foreign syntax
-is exactly what the Lab Python SDK failed to do, and it did not fail for lack of
-effort. It failed because it had nothing to map onto. SBOL gives it something.
-
-If authoring Lab from Python is still wanted later, it should generate SBOL
-rather than Lab source and let the compiler import it. Errors then point at
-objects, and the source-map problem does not exist.
-
-The current Python package now takes the first half of that step. Its
-`lab.sbol.Document` lazily builds an ordinary pySBOL3 document through typed
-`Promoter`, `CodingSequence`, `Terminator`, `Backbone`, and `Plasmid` handles;
-ordered DNA layouts create their `meets` constraints, and independent typed
-`DnaSequence` and `ProteinSequence` values are referenced by designs rather
-than hidden inside them. Registry IRIs remain references rather than copied
-objects. Its public inputs are keyword-only, and a local design may omit its
-identity: `Plasmid.build(design=...)` resolves the Lab declaration name,
-materializes that identity under the document namespace, and validates the
-document as part of module emission. The return types retain provenance too:
-`build` returns `BuildDeclaration[Plasmid]`, while `buy` returns
-`BuyDeclaration[Plasmid]`.
-
-Typed composition does not infer provenance from an SBOL IRI. A child design is
-first attached explicitly with `Promoter.buy(design=...)` or
-`Promoter.build(design=...)`, and the resulting declaration is placed in the
-composite. This mirrors the Lab source distinction between what a design is and
-how a laboratory obtains it. Reading an unannotated third-party SBOL document
-still uses the catalogued default described above, because that import has no
-Python declarations from which to recover a more specific local choice.
-
-The existing source-emitting frontend can read the resulting document today.
-This is an incremental authoring boundary, not the final bridge: moving the
-document through `lab-sbol` directly and retiring generated Lab source remains
-the end state described here. [Decision 0041](decisions/0041-typed-sbol-authoring-separates-design-from-provenance.md)
-records the Python authoring and provenance contract independently of that
-future bridge.
+If a Python authoring surface for Lab designs is ever wanted, it generates SBOL
+rather than Lab source and lets the compiler import it. Errors then point at
+objects, and there is no generated text to map back to.
 
 `sbol-py` is currently `publish = false`, excluded from the workspace, and on
 edition 2021 while everything else is 2024. Making this story real means
@@ -1142,8 +1099,8 @@ Ordered so that each step is useful on its own and none depends on a later one.
 13. `IrStage::Design` becomes an `sbol3::Document`. This is last because it is
     the only step that is purely a simplification: by then everything it would
     carry is already being produced.
-14. Retire the Python source generator. Publish `sbol-py`. Ship a thin `lab`
-    package.
+14. Publish `sbol-py`, so a Python laboratory reads emitted documents through
+    the same core that wrote them.
 
 Steps 2, 3, and 6 are worth doing whether or not the SBOL work continues. That
 is a useful property for the first third of a plan this size.
@@ -1171,7 +1128,7 @@ its omissions report intact. It is a projection of the output, not a peer of it.
 upstream is the better end state.
 
 **Namespaces are a policy call.** Whether a package must declare one, and what a
-project without a SynBioHub account uses. A `https://lab-compiler.org/local/<package>`
+project without a SynBioHub account uses. A `https://lab-lang.org/local/<package>`
 default works but publishes IRIs that do not resolve, which is its own kind of
 lie.
 

@@ -56,7 +56,7 @@ Support is tracked by compiler phase. `Lower` means verified portable module IR 
 | Explicit durable workflow `state` | yes | yes | yes | yes | no |
 | Built-in durable operations with `<-` | yes | yes | yes | yes | no |
 | Structured typed expression IR | n/a | yes | yes | yes | no |
-| Action ownership and Method refinement contracts | n/a | built-ins plus package-contributed `lab.method-catalog.v2` documents and Python authoring through one validated portable Method registry | ownership modes, exact Intent identities, typed Procedure graphs, absolute capability and property-kind IRIs, and canonical unit IRIs | `refined-alternatives`, `lab.planning-problem.v2`, and `allocated-procedure` | exact facility allocation and adapter invocation |
+| Action ownership and Method refinement contracts | n/a | built-ins plus package-contributed `lab.method-catalog.v2` documents through one validated portable Method registry | ownership modes, exact Intent identities, typed Procedure graphs, absolute capability and property-kind IRIs, and canonical unit IRIs | `refined-alternatives`, `lab.planning-problem.v2`, and `allocated-procedure` | exact facility allocation and adapter invocation |
 | Direct `return value, ...` and result checking | yes | yes | arity and per-result type | named result fields | no |
 | `match` / `case` with continuing-branch bindings | yes | yes | yes | yes | no |
 | `if` / `else` and `for` / `in` | yes | yes | yes | yes | no |
@@ -70,8 +70,6 @@ Support is tracked by compiler phase. `Lower` means verified portable module IR 
 | Durable workflow runtime | no | no | no | no | no |
 
 All complete source modules use the portable-module boundary. A backend may reject checked properties or operations it cannot preserve, but it cannot select a narrower source frontend.
-
-Python Method authors can use [`lab.procedures.pipetting`](../contributing/python-procedures.md) for typed vessel handles, volume and integer parameter references, transfers, mixes, distributions, and portable techniques. The API serializes existing `PipettingProgramV1` templates; the same Rust validator and refinement path remain authoritative. This authoring API does not expand runtime control flow or the supported physical device features.
 
 Runnable Design/Intent lowering is intentionally narrower than portable-module lowering today: it expands rooted workflow calls and preserves every reachable action in source order, but rejects workflow state, conditionals, matches, loops, triggers, and event emission. These constructs remain fully checked in portable modules; they are never flattened into a misleading linear execution. They will become runnable only when Intent, Method refinement, and planning share explicit control semantics.
 

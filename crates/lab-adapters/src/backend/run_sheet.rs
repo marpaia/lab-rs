@@ -76,7 +76,7 @@ mod tests {
             facility: "Genetic Logic Lab".to_owned(),
             steps: vec![RunStep {
                 title: "Centrifuge".to_owned(),
-                operation: "https://www.lab-compiler.org/ns/procedure#Centrifuge".to_owned(),
+                operation: "https://lab-lang.org/ns/procedure#Centrifuge".to_owned(),
                 asset: "bench_workstation".to_owned(),
                 parameters: vec![("force".to_owned(), "4000 rcf".to_owned())],
             }],

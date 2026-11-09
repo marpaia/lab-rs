@@ -2,7 +2,7 @@
   "schema_version": "lab.method-catalog.v2",
   "methods": [
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-artifact-realization",
+      "id": "https://lab-lang.org/ns/method#manual-artifact-realization",
       "refines": "std.bio.build.realize",
       "inputs": [
         {
@@ -31,7 +31,7 @@
       "tasks": [
         {
           "id": "realize",
-          "operation": "https://www.lab-compiler.org/ns/procedure#RealizeArtifact",
+          "operation": "https://lab-lang.org/ns/procedure#RealizeArtifact",
           "inputs": [
             {
               "kind": "input",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#automated-golden-gate",
+      "id": "https://lab-lang.org/ns/method#automated-golden-gate",
       "refines": "std.bio.build.realize",
       "inputs": [
         {
@@ -291,7 +291,7 @@
       "tasks": [
         {
           "id": "setup-reaction",
-          "operation": "https://www.lab-compiler.org/ns/procedure#SetupGoldenGateReaction",
+          "operation": "https://lab-lang.org/ns/procedure#SetupGoldenGateReaction",
           "inputs": [
             {
               "kind": "input",
@@ -303,7 +303,7 @@
               "name": "reaction",
               "port_type": {
                 "kind": "material",
-                "state": "https://www.lab-compiler.org/ns/material-state#AssemblyReaction"
+                "state": "https://lab-lang.org/ns/material-state#AssemblyReaction"
               }
             }
           ],
@@ -504,8 +504,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#SetupGoldenGateV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#SetupGoldenGateV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -517,7 +517,7 @@
         },
         {
           "id": "cycle-reaction",
-          "operation": "https://www.lab-compiler.org/ns/procedure#ThermalCycleGoldenGateReaction",
+          "operation": "https://lab-lang.org/ns/procedure#ThermalCycleGoldenGateReaction",
           "inputs": [
             {
               "kind": "task_output",
@@ -660,8 +660,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#GoldenGateThermalCycleV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#ThermalProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#GoldenGateThermalCycleV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#ThermalProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -685,7 +685,7 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#temperature-staged-golden-gate",
+      "id": "https://lab-lang.org/ns/method#temperature-staged-golden-gate",
       "refines": "std.bio.build.realize",
       "inputs": [
         {
@@ -876,7 +876,7 @@
       "tasks": [
         {
           "id": "setup-reaction",
-          "operation": "https://www.lab-compiler.org/ns/procedure#SetupGoldenGateReaction",
+          "operation": "https://lab-lang.org/ns/procedure#SetupGoldenGateReaction",
           "inputs": [
             {
               "kind": "input",
@@ -888,7 +888,7 @@
               "name": "reaction",
               "port_type": {
                 "kind": "material",
-                "state": "https://www.lab-compiler.org/ns/material-state#AssemblyReaction"
+                "state": "https://lab-lang.org/ns/material-state#AssemblyReaction"
               }
             }
           ],
@@ -1140,8 +1140,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#SetupGoldenGateV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#SetupGoldenGateV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "cycle-reaction",
-          "operation": "https://www.lab-compiler.org/ns/procedure#ThermalCycleGoldenGateReaction",
+          "operation": "https://lab-lang.org/ns/procedure#ThermalCycleGoldenGateReaction",
           "inputs": [
             {
               "kind": "task_output",
@@ -1296,8 +1296,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#GoldenGateThermalCycleV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#ThermalProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#GoldenGateThermalCycleV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#ThermalProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -1321,7 +1321,7 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-material-provisioning",
+      "id": "https://lab-lang.org/ns/method#manual-material-provisioning",
       "refines": "std.lab.plasmid.provision",
       "parameters": [
         {
@@ -1335,7 +1335,7 @@
       "tasks": [
         {
           "id": "provision",
-          "operation": "https://www.lab-compiler.org/ns/procedure#ProvisionMaterial",
+          "operation": "https://lab-lang.org/ns/procedure#ProvisionMaterial",
           "outputs": [
             {
               "name": "material",
@@ -1390,7 +1390,7 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#automated-chemical-transformation",
+      "id": "https://lab-lang.org/ns/method#automated-chemical-transformation",
       "refines": "std.lab.plasmid.transform",
       "inputs": [
         {
@@ -1403,7 +1403,7 @@
           "name": "cells",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#competent"
+            "state": "https://lab-lang.org/ns/material-state#competent"
           }
         }
       ],
@@ -1565,7 +1565,7 @@
       "tasks": [
         {
           "id": "prepare-transformation",
-          "operation": "https://www.lab-compiler.org/ns/procedure#PrepareChemicalTransformation",
+          "operation": "https://lab-lang.org/ns/procedure#PrepareChemicalTransformation",
           "inputs": [
             {
               "kind": "input",
@@ -1581,7 +1581,7 @@
               "name": "mixture",
               "port_type": {
                 "kind": "material",
-                "state": "https://www.lab-compiler.org/ns/material-state#TransformationMixture"
+                "state": "https://lab-lang.org/ns/material-state#TransformationMixture"
               }
             }
           ],
@@ -1789,8 +1789,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#PrepareChemicalTransformationV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#PrepareChemicalTransformationV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -1802,7 +1802,7 @@
         },
         {
           "id": "heat-shock",
-          "operation": "https://www.lab-compiler.org/ns/procedure#HeatShockTransformation",
+          "operation": "https://lab-lang.org/ns/procedure#HeatShockTransformation",
           "inputs": [
             {
               "kind": "task_output",
@@ -1948,8 +1948,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#HeatShockTransformationV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#ThermalProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#HeatShockTransformationV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#ThermalProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -1981,7 +1981,7 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-chemical-transformation",
+      "id": "https://lab-lang.org/ns/method#manual-chemical-transformation",
       "refines": "std.lab.plasmid.transform",
       "inputs": [
         {
@@ -1994,7 +1994,7 @@
           "name": "cells",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#competent"
+            "state": "https://lab-lang.org/ns/material-state#competent"
           }
         }
       ],
@@ -2156,7 +2156,7 @@
       "tasks": [
         {
           "id": "transform",
-          "operation": "https://www.lab-compiler.org/ns/procedure#ChemicallyTransformCells",
+          "operation": "https://lab-lang.org/ns/procedure#ChemicallyTransformCells",
           "inputs": [
             {
               "kind": "input",
@@ -2392,14 +2392,14 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-recovery",
+      "id": "https://lab-lang.org/ns/method#manual-recovery",
       "refines": "std.lab.plasmid.recover",
       "inputs": [
         {
           "name": "culture",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#transformed"
+            "state": "https://lab-lang.org/ns/material-state#transformed"
           }
         }
       ],
@@ -2415,7 +2415,7 @@
       "tasks": [
         {
           "id": "recover",
-          "operation": "https://www.lab-compiler.org/ns/procedure#RecoverCulture",
+          "operation": "https://lab-lang.org/ns/procedure#RecoverCulture",
           "inputs": [
             {
               "kind": "input",
@@ -2486,14 +2486,14 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#controlled-recovery",
+      "id": "https://lab-lang.org/ns/method#controlled-recovery",
       "refines": "std.lab.plasmid.recover",
       "inputs": [
         {
           "name": "culture",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#transformed"
+            "state": "https://lab-lang.org/ns/material-state#transformed"
           }
         }
       ],
@@ -2509,7 +2509,7 @@
       "tasks": [
         {
           "id": "recover",
-          "operation": "https://www.lab-compiler.org/ns/procedure#RecoverCulture",
+          "operation": "https://lab-lang.org/ns/procedure#RecoverCulture",
           "inputs": [
             {
               "kind": "input",
@@ -2584,14 +2584,14 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#automated-recovery",
+      "id": "https://lab-lang.org/ns/method#automated-recovery",
       "refines": "std.lab.plasmid.recover",
       "inputs": [
         {
           "name": "culture",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#transformed"
+            "state": "https://lab-lang.org/ns/material-state#transformed"
           }
         }
       ],
@@ -2671,7 +2671,7 @@
       "tasks": [
         {
           "id": "add-medium",
-          "operation": "https://www.lab-compiler.org/ns/procedure#AddRecoveryMedium",
+          "operation": "https://lab-lang.org/ns/procedure#AddRecoveryMedium",
           "inputs": [
             {
               "kind": "input",
@@ -2683,7 +2683,7 @@
               "name": "mixture",
               "port_type": {
                 "kind": "material",
-                "state": "https://www.lab-compiler.org/ns/material-state#RecoveryMixture"
+                "state": "https://lab-lang.org/ns/material-state#RecoveryMixture"
               }
             }
           ],
@@ -2777,8 +2777,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#AddRecoveryMediumV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#AddRecoveryMediumV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -2790,7 +2790,7 @@
         },
         {
           "id": "incubate",
-          "operation": "https://www.lab-compiler.org/ns/procedure#IncubateRecoveryCulture",
+          "operation": "https://lab-lang.org/ns/procedure#IncubateRecoveryCulture",
           "inputs": [
             {
               "kind": "task_output",
@@ -2895,8 +2895,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#IncubateRecoveryCultureV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#ThermalProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#IncubateRecoveryCultureV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#ThermalProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -2920,14 +2920,14 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#serial-dilution",
+      "id": "https://lab-lang.org/ns/method#serial-dilution",
       "refines": "std.lab.plasmid.dilute",
       "inputs": [
         {
           "name": "culture",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#recovered"
+            "state": "https://lab-lang.org/ns/material-state#recovered"
           }
         }
       ],
@@ -3008,7 +3008,7 @@
       "tasks": [
         {
           "id": "dilute",
-          "operation": "https://www.lab-compiler.org/ns/procedure#SeriallyDiluteCulture",
+          "operation": "https://lab-lang.org/ns/procedure#SeriallyDiluteCulture",
           "inputs": [
             {
               "kind": "input",
@@ -3180,8 +3180,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#SerialDilutionV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#SerialDilutionV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -3205,21 +3205,21 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#automated-antibiotic-selection",
+      "id": "https://lab-lang.org/ns/method#automated-antibiotic-selection",
       "refines": "std.lab.plasmid.plate",
       "inputs": [
         {
           "name": "culture",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#diluted"
+            "state": "https://lab-lang.org/ns/material-state#diluted"
           }
         },
         {
           "name": "medium",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#poured"
+            "state": "https://lab-lang.org/ns/material-state#poured"
           }
         }
       ],
@@ -3291,7 +3291,7 @@
       "tasks": [
         {
           "id": "plate",
-          "operation": "https://www.lab-compiler.org/ns/procedure#PlateDilutedCulture",
+          "operation": "https://lab-lang.org/ns/procedure#PlateDilutedCulture",
           "inputs": [
             {
               "kind": "input",
@@ -3381,8 +3381,8 @@
           ],
           "execution": {
             "kind": "builder",
-            "builder": "https://www.lab-compiler.org/ns/procedure-builder#PlateDilutedCultureV1",
-            "contract": "https://www.lab-compiler.org/ns/procedure-contract#PipettingProgramV1",
+            "builder": "https://lab-lang.org/ns/procedure-builder#PlateDilutedCultureV1",
+            "contract": "https://lab-lang.org/ns/procedure-contract#PipettingProgramV1",
             "policy": {
               "minimum_qualification": "https://sbol.io/ns/facility#Plannable",
               "accepted_control_modes": [
@@ -3405,21 +3405,21 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-antibiotic-selection",
+      "id": "https://lab-lang.org/ns/method#manual-antibiotic-selection",
       "refines": "std.lab.plasmid.plate",
       "inputs": [
         {
           "name": "culture",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#diluted"
+            "state": "https://lab-lang.org/ns/material-state#diluted"
           }
         },
         {
           "name": "medium",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#poured"
+            "state": "https://lab-lang.org/ns/material-state#poured"
           }
         }
       ],
@@ -3443,7 +3443,7 @@
       "tasks": [
         {
           "id": "plate",
-          "operation": "https://www.lab-compiler.org/ns/procedure#PlateCultureForSelection",
+          "operation": "https://lab-lang.org/ns/procedure#PlateCultureForSelection",
           "inputs": [
             {
               "kind": "input",
@@ -3507,14 +3507,14 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-competence-growth",
+      "id": "https://lab-lang.org/ns/method#manual-competence-growth",
       "refines": "std.lab.competence.grow",
       "inputs": [
         {
           "name": "cells",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#ChassisProduct"
+            "state": "https://lab-lang.org/ns/material-state#ChassisProduct"
           }
         }
       ],
@@ -3537,7 +3537,7 @@
       "tasks": [
         {
           "id": "grow",
-          "operation": "https://www.lab-compiler.org/ns/procedure#GrowCellsToTargetDensity",
+          "operation": "https://lab-lang.org/ns/procedure#GrowCellsToTargetDensity",
           "inputs": [
             {
               "kind": "input",
@@ -3597,14 +3597,14 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-competence-chilling",
+      "id": "https://lab-lang.org/ns/method#manual-competence-chilling",
       "refines": "std.lab.competence.chill",
       "inputs": [
         {
           "name": "cells",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#growing"
+            "state": "https://lab-lang.org/ns/material-state#growing"
           }
         }
       ],
@@ -3620,7 +3620,7 @@
       "tasks": [
         {
           "id": "chill",
-          "operation": "https://www.lab-compiler.org/ns/procedure#ChillCells",
+          "operation": "https://lab-lang.org/ns/procedure#ChillCells",
           "inputs": [
             {
               "kind": "input",
@@ -3672,14 +3672,14 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-competence-centrifugation",
+      "id": "https://lab-lang.org/ns/method#manual-competence-centrifugation",
       "refines": "std.lab.competence.centrifuge",
       "inputs": [
         {
           "name": "cells",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#growing"
+            "state": "https://lab-lang.org/ns/material-state#growing"
           }
         }
       ],
@@ -3702,7 +3702,7 @@
       "tasks": [
         {
           "id": "centrifuge",
-          "operation": "https://www.lab-compiler.org/ns/procedure#CentrifugeCells",
+          "operation": "https://lab-lang.org/ns/procedure#CentrifugeCells",
           "inputs": [
             {
               "kind": "input",
@@ -3762,28 +3762,28 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-competence-resuspension",
+      "id": "https://lab-lang.org/ns/method#manual-competence-resuspension",
       "refines": "std.lab.competence.resuspend",
       "inputs": [
         {
           "name": "cells",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#pelleted"
+            "state": "https://lab-lang.org/ns/material-state#pelleted"
           }
         },
         {
           "name": "buffer",
           "port_type": {
             "kind": "material",
-            "state": "https://www.lab-compiler.org/ns/material-state#BufferProduct"
+            "state": "https://lab-lang.org/ns/material-state#BufferProduct"
           }
         }
       ],
       "tasks": [
         {
           "id": "resuspend",
-          "operation": "https://www.lab-compiler.org/ns/procedure#ResuspendCells",
+          "operation": "https://lab-lang.org/ns/procedure#ResuspendCells",
           "inputs": [
             {
               "kind": "input",
@@ -3829,7 +3829,7 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-material-split",
+      "id": "https://lab-lang.org/ns/method#manual-material-split",
       "refines": "std.lab.plasmid.split",
       "inputs": [
         {
@@ -3842,7 +3842,7 @@
       "tasks": [
         {
           "id": "split",
-          "operation": "https://www.lab-compiler.org/ns/procedure#SplitMaterial",
+          "operation": "https://lab-lang.org/ns/procedure#SplitMaterial",
           "inputs": [
             {
               "kind": "input",
@@ -3898,7 +3898,7 @@
       ]
     },
     {
-      "id": "https://www.lab-compiler.org/ns/method#manual-material-disposal",
+      "id": "https://lab-lang.org/ns/method#manual-material-disposal",
       "refines": "std.lab.plasmid.dispose",
       "inputs": [
         {
@@ -3911,7 +3911,7 @@
       "tasks": [
         {
           "id": "dispose",
-          "operation": "https://www.lab-compiler.org/ns/procedure#DisposeMaterial",
+          "operation": "https://lab-lang.org/ns/procedure#DisposeMaterial",
           "inputs": [
             {
               "kind": "input",

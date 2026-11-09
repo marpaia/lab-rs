@@ -1547,7 +1547,7 @@ workflow main() -> Material<Medium>:
                     "name": "sample",
                     "port_type": {
                         "kind": "material",
-                        "state": "https://www.lab-compiler.org/ns/material-state#MediumProduct"
+                        "state": "https://lab-lang.org/ns/material-state#MediumProduct"
                     }
                 }],
                 "parameters": [
@@ -1562,7 +1562,7 @@ workflow main() -> Material<Medium>:
                         "name": "product",
                         "port_type": {
                             "kind": "material",
-                            "state": "https://www.lab-compiler.org/ns/material-state#MediumProduct"
+                            "state": "https://lab-lang.org/ns/material-state#MediumProduct"
                         }
                     }],
                     "parameters": [
@@ -1579,7 +1579,7 @@ workflow main() -> Material<Medium>:
                     ],
                     "execution": {
                         "kind": "template",
-                        "contract": "https://www.lab-compiler.org/ns/procedure-contract#ThermalProgramV1",
+                        "contract": "https://lab-lang.org/ns/procedure-contract#ThermalProgramV1",
                         "body": {
                             "load": {
                                 "input": {"$lab": {"kind": "input", "index": 0}},
@@ -1632,7 +1632,7 @@ workflow main() -> Material<Medium>:
                 .into_iter()
                 .find(|method| {
                     method.id.as_str()
-                        == "https://www.lab-compiler.org/ns/method#manual-artifact-realization"
+                        == "https://lab-lang.org/ns/method#manual-artifact-realization"
                 })
                 .expect("the standard manual realization Method exists"),
         );
@@ -1685,14 +1685,11 @@ workflow main() -> Material<Medium>:
     fn conditioning_method(name: &str) -> MethodDefinition {
         let local = |name: &str| LocalId::new(name).unwrap();
         let material = |state: &str| PortType::Material {
-            state: AbsoluteIri::new(format!(
-                "https://www.lab-compiler.org/ns/material-state#{state}"
-            ))
-            .unwrap(),
+            state: AbsoluteIri::new(format!("https://lab-lang.org/ns/material-state#{state}"))
+                .unwrap(),
         };
         let data = PortType::Data {
-            data_kind: AbsoluteIri::new("https://www.lab-compiler.org/ns/data-kind#Evidence")
-                .unwrap(),
+            data_kind: AbsoluteIri::new("https://lab-lang.org/ns/data-kind#Evidence").unwrap(),
         };
         let task = local("condition");
         MethodDefinition {
@@ -1866,7 +1863,7 @@ workflow main() -> (
         // too, which was the IR believing an antibiotic was a tube of cells.
         assert!(
             split.contains(
-                "workflow.material <\"https://www.lab-compiler.org/ns/material-state#competent\">"
+                "workflow.material <\"https://lab-lang.org/ns/material-state#competent\">"
             ),
             "a provisioned chassis retains its checked state: {split}"
         );
@@ -1959,7 +1956,7 @@ workflow main() -> Material<Plasmid>:
         assert_eq!(realization.candidates.len(), 1);
         assert_eq!(
             realization.candidates[0].method.as_str(),
-            "https://www.lab-compiler.org/ns/method#manual-artifact-realization"
+            "https://lab-lang.org/ns/method#manual-artifact-realization"
         );
     }
 
@@ -2129,8 +2126,8 @@ workflow main() -> (
 
         assert!(ir.contains("lair.stage") && ir.contains("refined-alternatives"));
         assert!(!ir.contains("workflow."), "{ir}");
-        assert!(ir.contains("https://www.lab-compiler.org/ns/method#automated-golden-gate"));
-        assert!(ir.contains("https://www.lab-compiler.org/ns/method#manual-artifact-realization"));
+        assert!(ir.contains("https://lab-lang.org/ns/method#automated-golden-gate"));
+        assert!(ir.contains("https://lab-lang.org/ns/method#manual-artifact-realization"));
         assert!(ir.contains("procedure.parameter"));
         assert!(ir.contains("program: procedure.program <"), "{ir}");
         assert!(ir.contains("capability.requirement"));
@@ -2218,7 +2215,7 @@ workflow main() -> (
         assert_eq!(realization.candidates.len(), 3);
         assert!(realization.candidates.iter().any(|candidate| {
             candidate.method.as_str()
-                == "https://www.lab-compiler.org/ns/method#manual-artifact-realization"
+                == "https://lab-lang.org/ns/method#manual-artifact-realization"
         }));
         let automated = realization
             .candidates
